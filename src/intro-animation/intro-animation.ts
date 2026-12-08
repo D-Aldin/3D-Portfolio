@@ -1,5 +1,5 @@
 const counterElement = document.getElementById("percentageCounter");
-let count = 0;
+let count = 20;
 const target = 100;
 const duration = 2000; // in milliseconds
 const intervalTime = 20; // in milliseconds
