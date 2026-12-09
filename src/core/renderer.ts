@@ -1,5 +1,4 @@
 import * as THREE from "three";
-import { instance } from "three/tsl";
 
 export class Renderer {
   instance: THREE.WebGLRenderer;
@@ -9,6 +8,13 @@ export class Renderer {
       canvas,
       antialias: true,
     });
+
+    this.resize();
+  }
+
+  resize() {
+    this.instance.setSize(window.innerWidth, window.innerHeight);
+    this.instance.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   }
 
   update(scene: THREE.Scene, camera: THREE.Camera) {
