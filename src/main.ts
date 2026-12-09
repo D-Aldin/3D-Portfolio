@@ -7,7 +7,6 @@ import { renderer } from "./core/renderer";
 import { introAnimationHTML } from "./intro-animation/HTMLTamplate";
 
 const canvas = document.querySelector("#canvas") as HTMLCanvasElement;
-
 const experience = new Experience(canvas);
 
 function init() {
