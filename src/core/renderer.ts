@@ -1,10 +1,10 @@
 import * as THREE from "three";
 
 export class Renderer {
-  instance: THREE.WebGLRenderer;
+  renderer: THREE.WebGLRenderer;
 
   constructor(canvas: HTMLCanvasElement) {
-    this.instance = new THREE.WebGLRenderer({
+    this.renderer = new THREE.WebGLRenderer({
       canvas,
       antialias: true,
     });
@@ -13,11 +13,16 @@ export class Renderer {
   }
 
   resize() {
-    this.instance.setSize(window.innerWidth, window.innerHeight);
-    this.instance.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    this.renderer.setSize(window.innerWidth, window.innerHeight);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   }
 
   update(scene: THREE.Scene, camera: THREE.Camera) {
-    this.instance.render(scene, camera);
+    this.renderer.render(scene, camera);
+    console.log("Rendering");
+  }
+
+  startAnimation(callback: () => void) {
+    this.renderer.setAnimationLoop(callback);
   }
 }

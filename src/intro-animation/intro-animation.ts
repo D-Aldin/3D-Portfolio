@@ -1,3 +1,11 @@
+import * as THREE from "three";
+
+export const loadingManager = new THREE.LoadingManager();
+
+loadingManager.onProgress = function (url, loaded, total) {
+  console.log(`Loading ${url}`);
+};
+
 const counterElement = document.getElementById("percentageCounter");
 let count = 20;
 const target = 100;

@@ -4,7 +4,9 @@ import "./intro-animation/HTMLTamplate";
 import { Experience } from "./core/experience";
 import { introAnimationHTML } from "./intro-animation/HTMLTamplate";
 
-const canvas = document.querySelector(".bg") as HTMLCanvasElement;
+const canvas = document.querySelector("#bg") as HTMLCanvasElement;
+
+console.log(canvas);
 
 if (canvas) {
   const experience = new Experience(canvas);
