@@ -11,18 +11,18 @@ export class Galaxy extends THREE.Group {
     super();
     this.path = path;
     this.loader = new GLTFLoader(loadingManager);
+    // this.loadGalaxyModel();
   }
 
-  async initGalaxy() {
-    console.log("1. initGalaxy started");
-
-    const galaxy = new Galaxy("/models/milky.glb");
-    console.log("2. Galaxy instance created");
-
-    await galaxy.loadGalaxyModel();
-    console.log("3. Model loaded");
-
-    this.scene.add(galaxy);
-    console.log("4. Galaxy added to scene");
+  async loadGalaxyModel() {
+    try {
+      const model = await this.loader.loadAsync(this.path);
+      this.galaxy = model.scene;
+      this.galaxy.updateMatrixWorld(true);
+      this.add(this.galaxy);
+    } catch (error) {
+      console.error(`Failed to load galaxy model from ${this.path}:`, error);
+      return undefined;
+    }
   }
 }

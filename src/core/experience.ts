@@ -18,16 +18,9 @@ export class Experience {
   }
 
   async initGalaxy() {
-    console.log("1. initGalaxy started");
-
     const galaxy = new Galaxy("/models/milky.glb");
-    console.log("2. Galaxy instance created");
-
     await galaxy.loadGalaxyModel();
-    console.log("3. Model loaded");
-
     this.scene.add(galaxy);
-    console.log("4. Galaxy added to scene");
   }
 
   update() {

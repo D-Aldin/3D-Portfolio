@@ -5,15 +5,14 @@ import { Experience } from "./core/experience";
 import { introAnimationHTML } from "./intro-animation/HTMLTamplate";
 
 const canvas = document.querySelector("#bg") as HTMLCanvasElement;
-
-console.log(canvas);
-
-if (canvas) {
-  const experience = new Experience(canvas);
-}
+const progressCounter = document.getElementById("percentageCounter");
 
 function init() {
   startIntroAnimation();
+
+  if (canvas) {
+    const experience = new Experience(canvas);
+  }
 }
 
 function startIntroAnimation() {
