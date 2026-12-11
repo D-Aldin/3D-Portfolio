@@ -1,27 +1,37 @@
 import * as THREE from "three";
 
-const bootSequence = ["[SYS] Initializing Deep Space protocols...", "[VITE] Compiling TypeScript payload...", "[WEBGL] Generating canvas context...", "[3D] Parsing milky.glb geometry...", "[SHADER] Injecting custom particle shaders...", "[POST] Configuring UnrealBloomPass...", "[GSAP] Calibrating camera trajectories..."];
-
 const promptElement = document.querySelector(".prompt");
+const bootSequence = ["[SYS] Initializing Deep Space protocols...", "[VITE] Compiling TypeScript payload...", "[WEBGL] Generating canvas context...", "[3D] Parsing milky.glb geometry...", "[SHADER] Injecting custom particle shaders...", "[POST] Configuring UnrealBloomPass...", "[GSAP] Calibrating camera trajectories..."];
+let isSceneReady = false;
+let isCameraRedy = false;
 
 export const loadingManager = new THREE.LoadingManager();
 
 loadingManager.onStart = function (url, item, total) {
   if (promptElement) promptElement.innerHTML = bootSequence[0];
-  console.log(`Start Loading ${url}`);
 };
 
-loadingManager.onProgress = function (url, loaded, total) {
+loadingManager.onProgress = function (url: string, loaded, total) {
   const progressCounter = document.getElementById("percentageCounter");
+  const introWrapperElement = document.querySelector<HTMLElement>(".intro-wrapper");
   const progress = (loaded / total) * 100;
-  if (progressCounter) progressCounter.innerHTML = String(progress);
-  console.log(`Loading ${url}`);
+  if (progressCounter && introWrapperElement) counterSimulation(progress, progressCounter, introWrapperElement);
 };
 
-loadingManager.onLoad = function () {
-  console.log("Just finished loading");
-};
-
-loadingManager.onError = function (url) {
-  console.error("Something goes wrong");
-};
+function counterSimulation(progress: number, progressHTMLElement: HTMLElement, introHTMLElement: HTMLElement) {
+  let counter = 0;
+  const intervalId = setInterval(() => {
+    counter += 1;
+    progressHTMLElement.innerHTML = String(counter);
+    if (counter >= 93) {
+      clearInterval(intervalId);
+      if (progress === 100) {
+        counter = 100;
+        progressHTMLElement.innerHTML = String(counter);
+        introHTMLElement?.classList.add("d-none");
+        console.log(isCameraRedy);
+        console.log(isSceneReady);
+      }
+    }
+  }, 30);
+}

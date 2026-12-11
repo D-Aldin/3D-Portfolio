@@ -11,7 +11,6 @@ export class Galaxy extends THREE.Group {
     super();
     this.path = path;
     this.loader = new GLTFLoader(loadingManager);
-    // this.loadGalaxyModel();
   }
 
   async loadGalaxyModel() {
