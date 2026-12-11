@@ -11,10 +11,19 @@ export class Experience {
   constructor(canvas: HTMLCanvasElement) {
     this.scene = new THREE.Scene();
     this.camera = new Camera();
-    this.renderer = new Renderer(canvas);
+
+    this.renderer = new Renderer(canvas, this.scene, this.camera);
+
     this.initGalaxy();
-    this.renderer.startAnimation(() => this.update());
+
     this.scene.add(new THREE.AxesHelper(5));
+
+    window.addEventListener("resize", () => {
+      this.camera.resize();
+      this.renderer.resize();
+    });
+
+    this.renderer.startAnimation(() => this.update());
   }
 
   async initGalaxy() {
@@ -24,6 +33,6 @@ export class Experience {
   }
 
   update() {
-    this.renderer.update(this.scene, this.camera.instance);
+    this.renderer.update();
   }
 }
