@@ -189,24 +189,24 @@
   }
 }
 
-.prompt {
-  color: white;
-}
+// .prompt {
+//   color: white;
+// }
 
-.blinking-cursor {
-  display: inline-block;
-  width: 1px;
-  height: 1.2em;
-  background-color: #ffffff;
-  animation: blink 1s step-end infinite;
-}
+// .blinking-cursor {
+//   display: inline-block;
+//   width: 1px;
+//   height: 1.2em;
+//   background-color: #ffffff;
+//   animation: blink 1s step-end infinite;
+// }
 
-@keyframes blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
-}
+// @keyframes blink {
+//   0%,
+//   100% {
+//     opacity: 1;
+//   }
+//   50% {
+//     opacity: 0;
+//   }
+// }
