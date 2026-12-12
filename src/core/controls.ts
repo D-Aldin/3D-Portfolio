@@ -6,7 +6,7 @@ import type { Camera } from "./camera";
 export class Controls {
   orbitControl: OrbitControls;
   camera: Camera;
-  hasMovedCamera = false;
+  isAnimating = false;
   currentPosition = "hero";
 
   constructor(camera: Camera, rendererDomElement: HTMLCanvasElement) {
@@ -18,8 +18,8 @@ export class Controls {
 
   windowEventListener() {
     window.addEventListener("wheel", (event) => {
-      if (this.hasMovedCamera) return;
-      this.hasMovedCamera = true;
+      if (this.isAnimating) return;
+      this.isAnimating = true;
 
       const heroPos = {
         cam: { x: 0, y: 2, z: 1 },
@@ -39,8 +39,14 @@ export class Controls {
 
       switch (this.currentPosition) {
         case "hero":
-          ((newCameraPos = aboutMePos.cam), (newTargetPos = aboutMePos.tar));
-          this.currentPosition = "aboutMe";
+          if (event.deltaY > 0) {
+            newCameraPos = aboutMePos.cam;
+            newTargetPos = aboutMePos.tar;
+            this.currentPosition = "aboutMe";
+          } else {
+            this.isAnimating = false;
+            return;
+          }
           break;
 
         case "aboutMe":
@@ -52,22 +58,26 @@ export class Controls {
             newCameraPos = heroPos.cam;
             newTargetPos = heroPos.tar;
             this.currentPosition = "hero";
+          } else {
+            this.isAnimating = false;
+            return;
           }
           break;
+
         case "skills":
-          if (event.deltaY > 0) {
-            newCameraPos = skillsPos.cam;
-            newTargetPos = skillsPos.tar;
-            this.currentPosition = "skills";
-          } else if (event.deltaY < 0) {
+          if (event.deltaY < 0) {
             newCameraPos = aboutMePos.cam;
             newTargetPos = aboutMePos.tar;
             this.currentPosition = "aboutMe";
+          } else {
+            this.isAnimating = false;
+            return;
           }
           break;
 
         default:
-          break;
+          this.isAnimating = false;
+          return;
       }
 
       gsap.to(this.camera.position, {
@@ -87,9 +97,14 @@ export class Controls {
         z: newTargetPos.z,
         duration: 2.5,
         ease: "power2.inOut",
+        onComplete: () => {
+          this.isAnimating = false;
+        },
       });
 
-      this.hasMovedCamera = false;
+      console.log(this.currentPosition);
+      console.log(newCameraPos);
+      console.log(newTargetPos);
     });
   }
 }

@@ -25,6 +25,8 @@ export class Experience {
       this.renderer.resize();
     });
 
+    this.controls.windowEventListener();
+
     this.renderer.startAnimation(() => this.update());
   }
 
