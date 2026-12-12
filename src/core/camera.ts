@@ -1,5 +1,4 @@
 import * as THREE from "three";
-import type { instance } from "three/tsl";
 
 export class Camera extends THREE.PerspectiveCamera {
   constructor() {
