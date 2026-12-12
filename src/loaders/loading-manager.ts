@@ -28,7 +28,7 @@ function counterSimulation(progress: number, progressHTMLElement: HTMLElement, i
       if (progress === 100) {
         counter = 100;
         progressHTMLElement.innerHTML = String(counter);
-        introHTMLElement?.classList.add("d-none");
+        introHTMLElement?.classList.add("exit-intro");
         console.log(isCameraRedy);
         console.log(isSceneReady);
       }
