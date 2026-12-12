@@ -9,15 +9,15 @@ export class Experience {
   camera: Camera;
   renderer: Renderer;
   controls: Controls;
+  galaxy: Galaxy;
 
   constructor(canvas: HTMLCanvasElement) {
     this.scene = new THREE.Scene();
     this.camera = new Camera();
     this.renderer = new Renderer(canvas, this.scene, this.camera);
+    this.galaxy = new Galaxy("/models/milky.glb");
     this.controls = new Controls(this.camera, canvas);
-
     this.initGalaxy();
-
     this.scene.add(new THREE.AxesHelper(5));
 
     window.addEventListener("resize", () => {
@@ -26,14 +26,15 @@ export class Experience {
     });
 
     this.controls.windowEventListener();
-
-    this.renderer.startAnimation(() => this.update());
+    this.renderer.startAnimation(() => {
+      this.galaxy.galaxyRotation();
+      this.update();
+    });
   }
 
   async initGalaxy() {
-    const galaxy = new Galaxy("/models/milky.glb");
-    await galaxy.loadGalaxyModel();
-    this.scene.add(galaxy);
+    await this.galaxy.loadGalaxyModel();
+    this.scene.add(this.galaxy);
   }
 
   update() {

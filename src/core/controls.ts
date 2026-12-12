@@ -101,10 +101,6 @@ export class Controls {
           this.isAnimating = false;
         },
       });
-
-      console.log(this.currentPosition);
-      console.log(newCameraPos);
-      console.log(newTargetPos);
     });
   }
 }

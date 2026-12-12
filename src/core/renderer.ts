@@ -29,10 +29,8 @@ export class Renderer {
     const width = window.innerWidth;
     const height = window.innerHeight;
     const pixelRatio = Math.min(window.devicePixelRatio, 2);
-
     this.renderer.setPixelRatio(pixelRatio);
     this.renderer.setSize(width, height);
-
     this.composer.setPixelRatio(pixelRatio);
     this.composer.setSize(width, height);
   }

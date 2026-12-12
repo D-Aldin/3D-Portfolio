@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/Addons.js";
 import { loadingManager } from "../loaders/loading-manager";
+import { Clock } from "three";
 
 export class Galaxy extends THREE.Group {
   loader: GLTFLoader;
@@ -8,6 +9,7 @@ export class Galaxy extends THREE.Group {
   galaxy: THREE.Group<THREE.Object3DEventMap> | null = null;
   colorPalette = [new THREE.Color("#ffffff"), new THREE.Color("#dce9ff"), new THREE.Color("#94b8ff"), new THREE.Color("#ffe3a3"), new THREE.Color("#ffb38a")];
   uniforms = { uTime: { value: 0 } };
+  clock = new THREE.Clock();
 
   constructor(path: string) {
     super();
@@ -124,5 +126,10 @@ export class Galaxy extends THREE.Group {
           );
       };
     }
+  }
+
+  galaxyRotation() {
+    this.uniforms.uTime.value = this.clock.getElapsedTime();
+    if (this.galaxy) this.galaxy.rotation.y += 0.001;
   }
 }
