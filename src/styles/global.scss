@@ -1,5 +1,6 @@
 @use "intro-animation";
 @use "typewriter-effect";
+@use "header";
 
 @font-face {
   font-family: "zalando";
@@ -43,7 +44,11 @@ body {
 .web-ui {
   z-index: 10;
   position: absolute;
-  background-color: coral;
+  min-width: 100%;
+  min-height: 100dvh;
+  border: 1px solid rgb(1, 245, 164);
+  display: flex;
+  justify-content: center;
 }
 
 canvas {

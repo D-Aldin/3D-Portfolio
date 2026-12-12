@@ -3,7 +3,7 @@ import * as THREE from "three";
 const promptElement = document.querySelector(".prompt");
 const bootSequence = ["[SYS] Initializing Deep Space protocols...", "[VITE] Compiling TypeScript payload...", "[WEBGL] Generating canvas context...", "[3D] Parsing milky.glb geometry...", "[SHADER] Injecting custom particle shaders...", "[POST] Configuring UnrealBloomPass...", "[GSAP] Calibrating camera trajectories..."];
 let isSceneReady = false;
-let isCameraRedy = false;
+let isCameraReady = false;
 
 export const loadingManager = new THREE.LoadingManager();
 
@@ -28,8 +28,14 @@ function counterSimulation(progress: number, progressHTMLElement: HTMLElement, i
       if (progress === 100) {
         counter = 100;
         progressHTMLElement.innerHTML = String(counter);
-        // introHTMLElement?.classList.add("exit-intro");
-        console.log(isCameraRedy);
+        setTimeout(() => {
+          introHTMLElement?.classList.add("exit-intro");
+          introHTMLElement.addEventListener("animationend", () => {
+            introHTMLElement.style.display = "none";
+          });
+        }, 100);
+
+        console.log(isCameraReady);
         console.log(isSceneReady);
       }
     }
