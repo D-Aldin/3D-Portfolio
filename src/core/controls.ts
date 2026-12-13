@@ -8,6 +8,7 @@ export class Controls {
   camera: Camera;
   isAnimating = false;
   currentPosition = "hero";
+  isIntroActive = true;
 
   constructor(camera: Camera, rendererDomElement: HTMLCanvasElement) {
     this.camera = camera;
@@ -16,9 +17,13 @@ export class Controls {
     this.orbitControl.zoomSpeed = 1.2;
   }
 
+  setIntroActive(active: boolean): void {
+    this.isIntroActive = active;
+  }
+
   windowEventListener() {
     window.addEventListener("wheel", (event) => {
-      if (this.isAnimating) return;
+      if (this.isAnimating || this.isIntroActive) return;
       this.isAnimating = true;
 
       const heroPos = {

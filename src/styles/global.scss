@@ -7,10 +7,6 @@
   src: url("./../assets/fonts/ZalandoSansExpanded-VariableFont_wght.ttf");
 }
 
-.exit-intro {
-  animation: vanish 1s forwards;
-}
-
 body {
   margin: 0;
   box-sizing: border-box;
@@ -35,10 +31,24 @@ body {
   flex-direction: column;
   gap: 100px;
   // opacity: 1;
+}
 
-  h2 {
-    color: white;
+.to-explore {
+  opacity: 0;
+  color: white;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+
+  :last-child {
+    font-size: 28px;
+    margin-block-start: 0em;
+    margin-block-end: 0em;
   }
+}
+
+.to-explore-anim {
+  animation: appear 3s forwards;
 }
 
 .web-ui {
@@ -49,6 +59,7 @@ body {
   border: 1px solid rgb(1, 245, 164);
   display: flex;
   justify-content: center;
+  flex-direction: column;
 }
 
 canvas {
@@ -58,16 +69,43 @@ canvas {
   border: 1px solid red;
   width: 100%;
   height: 100dvb;
-  // display: contents;
 }
 
-@keyframes vanish {
+.section-line {
+  width: 50px;
+  height: 35rem;
+  // border: 1px solid red;
+  position: fixed;
+  left: 1.3rem;
+  color: white;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 2rem 0;
+  box-sizing: border-box;
+
+  span {
+    border: 1px solid rgba(255, 255, 255, 0.363);
+    border-radius: 50%;
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    position: relative;
+    background-color: rgba(0, 0, 0, 0.356);
+  }
+}
+
+.line {
+  width: 2px;
+  background-color: rgb(255, 255, 255, 0.363);
+  flex: 1;
+}
+
+@keyframes appear {
   from {
-    display: flex;
-    opacity: 1;
+    opacity: 0;
   }
   to {
-    display: none !important;
-    opacity: 0;
+    opacity: 1;
   }
 }

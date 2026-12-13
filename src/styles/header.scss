@@ -1,18 +1,21 @@
 header {
-  border-radius: 0.75rem;
+  border-radius: 3rem;
   min-width: 400px;
   height: 3.2rem;
-  position: relative;
+  position: absolute;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 10px;
   background: rgba(0, 0, 0, 0.288);
-  border-radius: 16px;
+
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(6.5px);
   -webkit-backdrop-filter: blur(6.5px);
   border: 1px solid rgba(255, 255, 255, 0.43);
+  top: 52px;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 
 nav {
