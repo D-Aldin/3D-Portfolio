@@ -37,11 +37,10 @@ export class Galaxy extends THREE.Group {
     const glow = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
     canvas.width = 64;
     canvas.height = 64;
-    glow.addColorStop(0.0, "rgba(255, 255, 255, 1)");
-    glow.addColorStop(0.18, "rgba(255, 255, 255, 1)");
-    glow.addColorStop(0.4, "rgba(255, 255, 255, 0.45)");
-    glow.addColorStop(0.7, "rgba(255, 255, 255, 0.10)");
-    glow.addColorStop(1.0, "rgba(255, 255, 255, 0)");
+    glow.addColorStop(0.0, "rgba(255,255,255,0.9)");
+    glow.addColorStop(0.15, "rgba(255,255,255,0.5)");
+    glow.addColorStop(0.4, "rgba(255,255,255,0.18)");
+    glow.addColorStop(1.0, "rgba(255,255,255,0)");
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, 64, 64);
     const texture = new THREE.CanvasTexture(canvas);
