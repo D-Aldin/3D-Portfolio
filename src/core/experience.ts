@@ -19,7 +19,7 @@ export class Experience {
     this.renderer = new Renderer(canvas, this.scene, this.camera);
     this.galaxy = new Galaxy("/models/milky.glb");
     this.initGalaxy();
-    this.scene.add(new THREE.AxesHelper(5));
+    // this.scene.add(new THREE.AxesHelper(5));
     this.controls = new Controls(this.camera, canvas);
 
     window.addEventListener("resize", () => {
