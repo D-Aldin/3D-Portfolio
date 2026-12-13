@@ -67,6 +67,8 @@ body {
   scrollbar-width: none;
   -ms-overflow-style: none;
   border: 1px solid red;
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: 50px;
 }
 
 .web-ui::-webkit-scrollbar {
