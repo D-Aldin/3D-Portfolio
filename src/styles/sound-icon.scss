@@ -1,0 +1,74 @@
+.sound-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: white;
+}
+
+.sound-icon line {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scaleY(0.25);
+  transition: transform 0.3s ease;
+}
+
+.sound-btn.playing line {
+  animation: soundWave 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes soundWave {
+  0% {
+    transform: scaleY(0.3);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+
+  100% {
+    transform: scaleY(0.5);
+  }
+}
+
+.sound-icon line {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.sound-btn.playing line {
+  animation: soundWave 0.6s ease-in-out infinite alternate;
+}
+
+.sound-btn.playing line:nth-child(1) {
+  animation-delay: -0.2s;
+}
+
+.sound-btn.playing line:nth-child(2) {
+  animation-delay: -0.5s;
+}
+
+.sound-btn.playing line:nth-child(3) {
+  animation-delay: -0.1s;
+}
+
+.sound-btn.playing line:nth-child(4) {
+  animation-delay: -0.4s;
+}
+
+.sound-btn.playing line:nth-child(5) {
+  animation-delay: -0.3s;
+}
+
+.sound-btn.playing line:nth-child(6) {
+  animation-delay: -0.6s;
+}
+
+@keyframes soundWave {
+  from {
+    transform: scaleY(0.2);
+  }
+
+  to {
+    transform: scaleY(1.2);
+  }
+}

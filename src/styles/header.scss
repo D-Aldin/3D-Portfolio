@@ -1,31 +1,58 @@
+@use "mixin" as *;
+@use "sound-icon";
+
 header {
-  border-radius: 3rem;
-  min-width: 400px;
-  height: 3.2rem;
-  position: absolute;
+  height: 50px;
+  // border: 1px solid red;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 10px;
-  background: rgba(0, 0, 0, 0.288);
-
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(6.5px);
-  -webkit-backdrop-filter: blur(6.5px);
-  border: 1px solid rgba(255, 255, 255, 0.43);
-  top: 52px;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  margin-top: 10px;
 }
 
 nav {
+  @include glass;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 30px;
   color: white;
+  padding: 10px;
+  border-radius: 1.2rem;
+  padding: 10px 20px 10px 20px;
+  width: 320px;
+  height: 100%;
+  box-sizing: border-box;
 
-  span {
+  a {
     cursor: pointer;
+    text-decoration: none;
+    color: white;
+  }
+}
+
+.lang-actions {
+  padding: 10px;
+  position: absolute;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 20px;
+  right: 30px;
+  width: 250px;
+  height: 50px;
+
+  padding: 0 20px;
+  box-sizing: border-box;
+
+  button {
+    @include glass;
+    cursor: pointer;
+    color: white;
+    border-radius: 1.2rem;
+    font-family: "zalando", sans-serif;
+    width: 50px;
+    height: 100%;
   }
 }

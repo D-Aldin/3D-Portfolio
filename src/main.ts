@@ -13,6 +13,12 @@ function init() {
   if (canvas) {
     const experience = new Experience(canvas);
   }
+
+  const soundBtn = document.querySelector<HTMLButtonElement>(".sound-btn");
+
+  soundBtn?.addEventListener("click", () => {
+    soundBtn.classList.toggle("playing");
+  });
 }
 
 function startIntroAnimation() {

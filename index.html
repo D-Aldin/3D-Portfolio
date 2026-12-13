@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="stylesheet" href="./src/styles/global.scss" />
+    <!-- <link rel="stylesheet" href="./src/styles/global.scss" /> -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>3d-portfolio</title>
   </head>
@@ -21,10 +21,25 @@
     <div class="web-ui">
       <header>
         <nav>
-          <span>About me</span>
-          <span>Skills</span>
-          <span>Portfolio</span>
+          <a href="#about">About me</a>
+          <a href="#skills">Skills</a>
+          <a href="#portfolio">Portfolio</a>
         </nav>
+
+        <div class="lang-actions">
+          <button>EN</button>
+          <button>DE</button>
+          <button class="sound-btn" aria-label="Toggle sound">
+            <svg class="sound-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="2" y1="10" x2="2" y2="14" />
+              <line x1="6" y1="7" x2="6" y2="17" />
+              <line x1="10" y1="3" x2="10" y2="21" />
+              <line x1="14" y1="8" x2="14" y2="16" />
+              <line x1="18" y1="5" x2="18" y2="19" />
+              <line x1="22" y1="10" x2="22" y2="14" />
+            </svg>
+          </button>
+        </div>
       </header>
 
       <div class="section-line">
@@ -41,11 +56,11 @@
         <section id="landingPage">
           <div class="landing-page-section-1">
             <div class="sector">
+              <div class="sector-line"></div>
               <span>SECTOR 01 / EVENT HORIZON</span>
             </div>
             <h1>Building digital experiences beyond boundaries</h1>
-            <p>Hi, I'am Aldin - a frontend developer creating modern web applications, interactive experiences, and thoughtful digital products.</p>
-
+            <p>Hi, I'm <span>Aldin</span> — a frontend developer exploring the intersection of technology, creativity, and immersive web experiences.</p>
             <div class="landing-btn">
               <button type="button" class="edge-btn">Let's talk</button>
             </div>
