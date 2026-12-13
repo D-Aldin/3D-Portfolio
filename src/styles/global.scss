@@ -1,6 +1,7 @@
 @use "intro-animation";
 @use "typewriter-effect";
 @use "header";
+@use "buttons";
 
 @font-face {
   font-family: "zalando";
@@ -54,7 +55,7 @@ body {
   position: absolute;
   min-width: 100%;
   min-height: 100dvh;
-  border: 1px solid rgb(1, 245, 164);
+  // border: 1px solid rgb(1, 245, 164);
   display: flex;
   justify-content: center;
   flex-direction: column;
@@ -72,7 +73,7 @@ canvas {
 .section-line {
   width: 50px;
   height: 35rem;
-  border: 1px solid rgb(0, 148, 79);
+  // border: 1px solid rgb(0, 148, 79);
   position: fixed;
   left: 1.3rem;
   color: white;
@@ -112,7 +113,7 @@ main {
   height: 100%;
   padding: 120px;
   color: white;
-  border: 1px solid rgb(198, 253, 0);
+  // border: 1px solid rgb(198, 253, 0);
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 16px;
@@ -127,7 +128,7 @@ main {
 }
 
 .landing-page-section-1 {
-  border: 1px solid greenyellow;
+  // border: 1px solid greenyellow;
   height: 300px;
   width: 1200px;
 
@@ -137,7 +138,7 @@ main {
 }
 
 .landing-page-section-2 {
-  border: 1px solid rgb(68, 0, 255);
+  // border: 1px solid rgb(68, 0, 255);
 }
 
 @keyframes appear {
