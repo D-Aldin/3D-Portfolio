@@ -3,9 +3,10 @@ import "./styles/global.scss";
 import "./intro-animation/HTMLTamplate";
 import { Experience } from "./core/experience";
 import { introAnimationHTML } from "./intro-animation/HTMLTamplate";
+import { Controls } from "./core/controls";
 
 const canvas = document.querySelector("#bg") as HTMLCanvasElement;
-const progressCounter = document.getElementById("percentageCounter");
+const soundBtn = document.querySelector<HTMLButtonElement>(".sound-btn");
 
 function init() {
   startIntroAnimation();
@@ -13,8 +14,6 @@ function init() {
   if (canvas) {
     const experience = new Experience(canvas);
   }
-
-  const soundBtn = document.querySelector<HTMLButtonElement>(".sound-btn");
 
   soundBtn?.addEventListener("click", () => {
     soundBtn.classList.toggle("playing");

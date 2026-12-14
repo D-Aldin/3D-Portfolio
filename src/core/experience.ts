@@ -46,7 +46,7 @@ export class Experience {
       }
     });
 
-    this.controls.windowEventListener();
+    this.controls.setIntersectionObserver();
 
     this.renderer.startAnimation(() => {
       this.galaxy.galaxyRotation();
