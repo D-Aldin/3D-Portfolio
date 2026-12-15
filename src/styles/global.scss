@@ -122,10 +122,9 @@ canvas {
   }
 }
 
-.glow-effect {
+.sector-active {
   background: #ffffff;
   border-radius: 50%;
-
   box-shadow:
     0 0 2px 1px rgba(255, 255, 255, 1),
     0 0 4px 2px rgba(255, 255, 255, 0.9),
@@ -159,7 +158,41 @@ canvas {
     0 0 16px #00e5ff;
 
   animation:
-    moveDot 2.5s linear infinite,
+    moveDot 1s linear infinite,
+    pulseGlow 2s ease-in-out infinite;
+}
+
+.dot-down {
+  position: absolute;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: white;
+  box-shadow:
+    0 0 4px #ffffff,
+    0 0 8px #00e5ff,
+    0 0 16px #00e5ff;
+
+  animation:
+    moveDotDown 1s linear forwards,
+    pulseGlow 2s ease-in-out infinite;
+}
+
+.dot-up {
+  position: absolute;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: white;
+  box-shadow:
+    0 0 4px #ffffff,
+    0 0 8px #00e5ff,
+    0 0 16px #00e5ff;
+
+  animation:
+    moveDotUp 1s linear forwards,
     pulseGlow 2s ease-in-out infinite;
 }
 
@@ -172,7 +205,7 @@ canvas {
   }
 }
 
-@keyframes moveDot {
+@keyframes moveDotDown {
   0% {
     top: 0%;
     opacity: 0;
@@ -211,6 +244,50 @@ canvas {
 
   100% {
     top: 100%;
+    opacity: 0;
+    transform: translateX(-50%) scale(0.4);
+  }
+}
+
+@keyframes moveDotUp {
+  0% {
+    top: 100%;
+    opacity: 0;
+    transform: translateX(-50%) scale(0.5);
+  }
+
+  15% {
+    top: 95%;
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+
+  35% {
+    top: 75%;
+    opacity: 1;
+    transform: translateX(-50%) scale(1, 1.3);
+  }
+
+  60% {
+    top: 35%;
+    opacity: 1;
+    transform: translateX(-50%) scale(0.9, 1.8);
+  }
+
+  80% {
+    top: 10%;
+    opacity: 0.6;
+    transform: translateX(-50%) scale(0.8, 1.2);
+  }
+
+  90% {
+    top: 0%;
+    opacity: 0;
+    transform: translateX(-50%) scale(0.4);
+  }
+
+  100% {
+    top: 0%;
     opacity: 0;
     transform: translateX(-50%) scale(0.4);
   }

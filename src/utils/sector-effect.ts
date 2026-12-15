@@ -13,14 +13,17 @@ export function manageSectorEffect(currentPosition: string) {
 
   switch (currentPosition) {
     case "landingPage":
-      addEffect(sec1, "glow-effect");
-      removeEffect(sec2, "glow-effect");
+      removeDotAnimation(dotOne, "dot-down");
+      removeBall(sec2, "sector-active", false);
+      addDotAnimation(dotOne, "dot-up");
+      addBall(sec1, "sector-active", true);
 
       break;
     case "aboutMe":
-      addEffect(sec2, "glow-effect");
-      removeEffect(sec1, "glow-effect");
-      addEffect(dotOne, "dot");
+      removeDotAnimation(dotOne, "dot-up");
+      removeBall(sec1, "sector-active", false);
+      addDotAnimation(dotOne, "dot-down");
+      addBall(sec2, "sector-active", true);
 
       break;
 
@@ -29,10 +32,38 @@ export function manageSectorEffect(currentPosition: string) {
   }
 }
 
-function addEffect(element: Element | null | undefined, effect: string) {
-  if (element) element.classList.add(effect);
+function addBall(element: Element | null | undefined, effect: string, timer: boolean) {
+  if (element) {
+    if (timer === true) {
+      setTimeout(() => {
+        element.classList.add(effect);
+      }, 1000);
+    } else {
+      element.classList.add(effect);
+    }
+  }
 }
 
-function removeEffect(element: Element | null | undefined, effect: string) {
-  if (element) element.classList.remove(effect, effect);
+function removeBall(element: Element | null | undefined, effect: string, timer: boolean) {
+  if (element) {
+    if (timer === true) {
+      setTimeout(() => {
+        element.classList.remove(effect);
+      }, 1000);
+    } else {
+      element.classList.remove(effect);
+    }
+  }
+}
+
+function addDotAnimation(element: Element | null | undefined, effect: string) {
+  if (element) {
+    element.classList.add(effect);
+  }
+}
+
+function removeDotAnimation(element: Element | null | undefined, effect: string) {
+  if (element) {
+    element.classList.remove(effect);
+  }
 }
