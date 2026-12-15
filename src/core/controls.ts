@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/Addons.js";
 import { gsap } from "gsap/gsap-core";
 import type { Camera } from "./camera";
-import { log } from "three/tsl";
+import { manageSectorEffect } from "../utils/sector-effect";
 
 export class Controls {
   cameraPositions = {
@@ -44,7 +44,7 @@ export class Controls {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting && entry.intersectionRatio >= 0.75) {
-            if (this.isAnimating || this.isIntroActive) return;
+            if (this.isIntroActive) return;
             this.isAnimating = true;
 
             let newCameraPos = { x: 0.7, y: 0.5, z: 1.7 };
@@ -60,9 +60,11 @@ export class Controls {
                 newTargetPos = this.cameraPositions.aboutMe.target;
                 break;
               default:
-                this.isAnimating = false;
                 break;
             }
+
+            gsap.killTweensOf(this.camera.position);
+            gsap.killTweensOf(this.orbitControl.target);
 
             gsap.to(this.camera.position, {
               x: newCameraPos.x,
@@ -85,6 +87,7 @@ export class Controls {
                 this.isAnimating = false;
               },
             });
+            manageSectorEffect(entry.target.id);
           }
         });
       },
