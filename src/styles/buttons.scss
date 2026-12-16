@@ -1,70 +1,62 @@
-.edge-btn {
-  --accent: #fbfbfc;
-  --fill: #0b1b3d;
-  --text: #d4e0f7;
-  --cut: 22px;
-  --line: 0.6px;
+.landing-btn {
+  button {
+    font-family: "zalando", sans-serif;
+    position: relative;
+    width: 125px;
+    height: 50px;
+    border: none;
+    background: transparent;
+    color: white;
+    cursor: pointer;
 
-  padding: 10px 38px;
-  margin: 12px;
-  border: none;
-  color: var(--text);
-  font: inherit;
-  font-size: 1rem;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  cursor: pointer;
-  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
-  background-color: rgba(206, 198, 184, 0.164);
-  background-repeat: no-repeat;
-  background-image: linear-gradient(to right, var(--accent), transparent), linear-gradient(to bottom, var(--accent), transparent), linear-gradient(to left, var(--accent), transparent), linear-gradient(to top, var(--accent), transparent); /* left   */
-  background-size:
-    50% var(--line),
-    var(--line) 50%,
-    50% var(--line),
-    var(--line) 50%;
-  background-position:
-    200% 0,
-    100% 200%,
-    -100% 100%,
-    0 -100%;
-  animation: edge-run 2s linear infinite;
-  transition: filter 0.2s ease-in-out;
-}
+    &::before,
+    &::after,
+    span::before,
+    span::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      box-sizing: border-box;
+      border: 0 solid #fff;
+      transition:
+        width 0.5s ease,
+        height 0.5s ease;
+      pointer-events: none;
+    }
 
-.edge-btn:hover {
-  filter: brightness(1.3);
-}
+    &::before {
+      top: 0;
+      left: 0;
+      border-width: 1px 0 0 1px;
+    }
 
-.edge-btn:focus-visible {
-  outline: none;
-  box-shadow: inset 0 0 0 2px var(--text);
-}
+    &::after {
+      top: 0;
+      right: 0;
+      border-width: 1px 1px 0 0;
+    }
 
-@keyframes edge-run {
-  from {
-    background-position:
-      200% 0,
-      100% 200%,
-      -100% 100%,
-      0 -100%;
+    span::before {
+      bottom: 0;
+      left: 0;
+      border-width: 0 0 1px 1px;
+    }
+
+    span::after {
+      bottom: 0;
+      right: 0;
+      border-width: 0 1px 1px 0;
+    }
+
+    &:hover {
+      &::before,
+      &::after,
+      span::before,
+      span::after {
+        width: calc(50% - 5px);
+        height: calc(50% - 5px);
+      }
+    }
   }
-  to {
-    background-position:
-      -100% 0,
-      100% -100%,
-      200% 100%,
-      0 200%;
-  }
-}
-
-.edge-btn--red {
-  --accent: #d92626;
-  --fill: #3d0b0b;
-  --text: #f7d4d4;
-}
-.edge-btn--green {
-  --accent: #26d926;
-  --fill: #0b3d0b;
-  --text: #d4f7d4;
 }

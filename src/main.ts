@@ -3,7 +3,6 @@ import "./styles/global.scss";
 import "./intro-animation/HTMLTamplate";
 import { Experience } from "./core/experience";
 import { introAnimationHTML } from "./intro-animation/HTMLTamplate";
-import { Controls } from "./core/controls";
 
 const canvas = document.querySelector("#bg") as HTMLCanvasElement;
 const soundBtn = document.querySelector<HTMLButtonElement>(".sound-btn");
