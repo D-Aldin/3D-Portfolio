@@ -1,4 +1,9 @@
 .landing-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
   button {
     font-family: "zalando", sans-serif;
     position: relative;

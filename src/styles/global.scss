@@ -89,15 +89,13 @@ canvas {
 
 .scroll-indicator {
   width: 50px;
-  height: 23rem;
-  top: calc(100vh - 50% - 152px);
+  height: 100vh;
   position: fixed;
   left: 1.3rem;
   color: white;
   display: flex;
   align-items: center;
   flex-direction: column;
-  padding: 2rem 0;
   box-sizing: border-box;
 
   span {
@@ -106,16 +104,16 @@ canvas {
     justify-content: center;
     border: 1px solid rgba(255, 255, 255, 0.363);
     border-radius: 50%;
-    width: 16px;
-    height: 16px;
+    width: 9px;
+    height: 9px;
     flex-shrink: 0;
     position: relative;
     background-color: rgba(0, 0, 0, 0.356);
 
     span {
       display: block;
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.212);
     }
@@ -134,9 +132,9 @@ canvas {
     0 0 48px 8px rgba(0, 140, 255, 0.15);
 }
 
-// .sweep-effect {
-
-// }
+.section-counter {
+  margin-top: 300px;
+}
 
 .line {
   width: 2px;

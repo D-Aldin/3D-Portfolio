@@ -3,11 +3,10 @@
 
 header {
   height: 50px;
-  border: 1px solid rgb(1, 253, 64);
   position: fixed;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   top: 40px;
   left: 50%;
   width: 100%;
@@ -15,8 +14,12 @@ header {
 }
 
 .header-content {
+  width: 100%;
+  padding: 0px 80px;
   display: flex;
   position: relative;
+  justify-content: space-between;
+  align-items: center;
 }
 
 nav {
@@ -43,7 +46,7 @@ nav {
 
 .lang-actions {
   padding: 10px;
-  position: absolute;
+  // position: absolute;
   display: flex;
   align-items: stretch;
   justify-content: center;
@@ -64,4 +67,8 @@ nav {
     width: 50px;
     height: 100%;
   }
+}
+
+.logo {
+  color: white;
 }
