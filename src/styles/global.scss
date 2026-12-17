@@ -65,6 +65,10 @@ body {
   overflow-x: hidden;
   scrollbar-width: none;
   scroll-snap-type: y mandatory;
+  max-width: 1920px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  top: 50%;
 }
 
 .web-ui > section {
@@ -140,6 +144,7 @@ canvas {
 }
 
 .counter-wrapper {
+  margin-bottom: 10px;
   div {
     display: flex;
     align-items: center;

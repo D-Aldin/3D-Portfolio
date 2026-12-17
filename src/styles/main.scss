@@ -33,7 +33,7 @@
 .sector-line {
   width: 1px;
   height: 19px;
-  border-left: 2px solid orange;
+  border-left: 2px solid rgba(180, 245, 255, 0.8);
 }
 
 .landing-page-section-1 {
@@ -46,13 +46,20 @@
     font-size: 1.1rem;
 
     span {
-      color: orange;
+      color: rgba(180, 245, 255, 0.8);
     }
   }
 }
 
-.social-media {
-  width: 190px;
+.social-media-wrapper {
+  display: flex;
+  align-items: center;
+  flex-direction: row-reverse;
+  gap: 20px;
+}
+
+.social-media-icons {
+  width: 120px;
   height: fit-content;
   padding: 8px;
   display: flex;
