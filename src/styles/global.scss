@@ -88,9 +88,16 @@ canvas {
 }
 
 .scroll-indicator {
-  width: 50px;
   height: 100vh;
+  width: 80px;
   position: fixed;
+  display: flex;
+  align-items: self-end;
+}
+
+.vertical-indicator {
+  width: 100%;
+  height: 100%;
   left: 1.3rem;
   color: white;
   display: flex;
@@ -132,8 +139,19 @@ canvas {
     0 0 48px 8px rgba(0, 140, 255, 0.15);
 }
 
-.section-counter {
-  margin-top: 300px;
+.counter-wrapper {
+  div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 25px;
+    color: white;
+  }
+
+  div:last-child {
+    border-top: 1px solid white;
+  }
 }
 
 .line {
