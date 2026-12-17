@@ -17,6 +17,7 @@ export function manageSectorEffect(currentPosition: string) {
       removeBall(sec2, "sector-active", false);
       addDotAnimation(dotOne, "dot-up");
       addBall(sec1, "sector-active", true);
+      setSectionCounter("01");
 
       break;
     case "aboutMe":
@@ -24,6 +25,7 @@ export function manageSectorEffect(currentPosition: string) {
       removeBall(sec1, "sector-active", false);
       addDotAnimation(dotOne, "dot-down");
       addBall(sec2, "sector-active", true);
+      setSectionCounter("02");
 
       break;
 
@@ -65,5 +67,12 @@ function addDotAnimation(element: Element | null | undefined, effect: string) {
 function removeDotAnimation(element: Element | null | undefined, effect: string) {
   if (element) {
     element.classList.remove(effect);
+  }
+}
+
+function setSectionCounter(number: string) {
+  const currentSection = document.querySelector(".current");
+  if (currentSection) {
+    currentSection.innerHTML = number;
   }
 }
