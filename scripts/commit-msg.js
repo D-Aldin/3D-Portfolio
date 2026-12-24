@@ -5,6 +5,7 @@ import { stdin, stdout } from "node:process";
 // const MODEL = 'qwen2.5-coder:14b';
 // const MODEL = 'qwen3-coder:latest';
 const MODEL = "llama3.1:8b";
+const MODEL_LAPTOP = "qwen3-coder:latest "
 
 const git = (args) =>
   execFileSync("git", args, {
@@ -22,7 +23,7 @@ async function generateMessage(diff) {
     headers: { "Content-Type": "application/json" },
     signal: AbortSignal.timeout(300000),
     body: JSON.stringify({
-      model: MODEL,
+      model: MODEL_LAPTOP,
       stream: false,
       options: {
         temperature: 0.4,
