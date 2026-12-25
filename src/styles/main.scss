@@ -1,9 +1,5 @@
 @use "mixin" as *;
 
-h1 {
-  font-size: 3.2rem;
-}
-
 #landingPage {
   padding: 0px 100px 0px 100px;
   color: white;
@@ -24,6 +20,7 @@ h1 {
     background-clip: text;
     color: transparent;
     filter: drop-shadow(0 2px 12px rgba(5, 6, 10, 0.8));
+    font-size: 3rem;
   }
 }
 
