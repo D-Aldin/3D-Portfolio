@@ -79,6 +79,17 @@
   }
 }
 
+.landing-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  button {
+    @include btn();
+  }
+}
+
 #aboutMe {
   padding: 0px 100px 0px 100px;
 
@@ -114,12 +125,12 @@
   justify-content: space-between;
   width: 100%;
 
-  margin-bottom: 135px;
+  margin-bottom: 130px;
   position: relative;
 }
 
 .about-me-text {
-  margin-top: 50px;
+  margin-top: 80px;
   min-width: 0;
   width: 800px;
 
@@ -153,6 +164,14 @@
   background-image: url("../assets/img/me-transp.png");
   background-repeat: no-repeat;
   background-size: cover;
+}
+
+.about-btn {
+  display: flex;
+
+  button {
+    @include btn();
+  }
 }
 
 .clip-container {
