@@ -23,7 +23,7 @@ async function generateMessage(diff) {
     headers: { "Content-Type": "application/json" },
     signal: AbortSignal.timeout(300000),
     body: JSON.stringify({
-      model: MODEL_LAPTOP,
+      model: MODEL,
       stream: false,
       options: {
         temperature: 0.4,
