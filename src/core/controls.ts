@@ -3,6 +3,7 @@ import { OrbitControls } from "three/examples/jsm/Addons.js";
 import { gsap } from "gsap/gsap-core";
 import type { Camera } from "./camera";
 import { manageSectorEffect } from "../utils/sector-effect";
+import { manageCoordinates } from "../utils/coordinates";
 
 export class Controls {
   cameraPositions = {
@@ -88,6 +89,7 @@ export class Controls {
               },
             });
             manageSectorEffect(entry.target.id);
+            manageCoordinates(entry.target.id)
           }
         });
       },

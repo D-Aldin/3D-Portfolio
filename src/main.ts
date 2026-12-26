@@ -12,11 +12,16 @@ function init() {
 
   if (canvas) {
     const experience = new Experience(canvas);
+    console.log(experience.camera.position);
+    
   }
 
   soundBtn?.addEventListener("click", () => {
     soundBtn.classList.toggle("playing");
   });
+
+  console.log('start');  
+  
 }
 
 function startIntroAnimation() {
