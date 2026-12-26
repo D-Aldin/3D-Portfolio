@@ -3,6 +3,7 @@ import { Camera } from "./camera";
 import { Renderer } from "./renderer";
 import { Galaxy } from "../world/galaxy";
 import { Controls } from "./controls";
+import { Nebula } from "../world/nebula";
 import { loadingFinished } from "../loaders/loading-manager";
 
 export class Experience {
@@ -11,6 +12,7 @@ export class Experience {
   renderer: Renderer;
   controls: Controls;
   galaxy: Galaxy;
+  nebula: Nebula;
 
   constructor(canvas: HTMLCanvasElement) {
     const introWrapperElement = document.querySelector<HTMLDivElement>(".intro-wrapper");
@@ -18,7 +20,9 @@ export class Experience {
     this.camera = new Camera();
     this.renderer = new Renderer(canvas, this.scene, this.camera);
     this.galaxy = new Galaxy("/models/milky.glb");
+    this.nebula = new Nebula("/texture/smoke.png");
     this.initGalaxy();
+    this.initNebula();
     // this.scene.add(new THREE.AxesHelper(5));
     this.controls = new Controls(this.camera, canvas);
 
@@ -57,6 +61,11 @@ export class Experience {
   async initGalaxy() {
     await this.galaxy.loadGalaxyModel();
     this.scene.add(this.galaxy);
+  }
+
+  initNebula() {
+    const nebulaModel = this.nebula.createNebula();
+    this.scene.add(nebulaModel);
   }
 
   update() {
