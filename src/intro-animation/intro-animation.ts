@@ -3,8 +3,8 @@ import * as THREE from "three";
 const counterElement = document.getElementById("percentageCounter");
 let count = 20;
 const target = 100;
-const duration = 2000; // in milliseconds
-const intervalTime = 20; // in milliseconds
+const duration = 2000;
+const intervalTime = 20;
 
 const increment = target / (duration / intervalTime);
 

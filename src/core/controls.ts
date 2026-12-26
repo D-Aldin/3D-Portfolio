@@ -89,7 +89,7 @@ export class Controls {
               },
             });
             manageSectorEffect(entry.target.id);
-            manageCoordinates(entry.target.id)
+            manageCoordinates(entry.target.id);
           }
         });
       },
