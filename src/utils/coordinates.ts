@@ -1,13 +1,12 @@
 let coordinateN = document.getElementById("coordinateN")?.childNodes[0];
 let coordinateE = document.getElementById("coordinateE")?.childNodes[0];
 
-export interface NewCoordinates {
+interface NewCoordinates {
   n: number;
   e: number;
 }
 
 const STEPS = 0.01;
-
 const COORDINATES = {
   landingPage: {
     n: 38.4501,
@@ -31,12 +30,10 @@ export function manageCoordinates(currentPosition: string) {
       case "landingPage":
         console.log(coordinateN);
         counter(COORDINATES.landingPage);
-
         break;
       case "aboutMe":
         console.log(coordinateN);
         counter(COORDINATES.aboutMe);
-
         break;
 
       default:
