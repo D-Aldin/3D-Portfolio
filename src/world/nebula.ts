@@ -43,8 +43,6 @@ export class Nebula {
 
   nebulaOpacity() {
     const position = this.controls.currentPosition;
-    console.log(position);
-
     if (this.material)
       switch (position) {
         case "landingPage":
