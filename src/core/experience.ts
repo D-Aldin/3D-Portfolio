@@ -14,7 +14,6 @@ export class Experience {
   controls: Controls;
   galaxy: Galaxy;
   nebula: Nebula;
-  // gui: GUIControls;
 
   constructor(canvas: HTMLCanvasElement) {
     const introWrapperElement = document.querySelector<HTMLDivElement>(".intro-wrapper");
@@ -22,13 +21,11 @@ export class Experience {
     this.camera = new Camera();
     this.renderer = new Renderer(canvas, this.scene, this.camera);
     this.galaxy = new Galaxy("/models/milky.glb");
-    this.nebula = new Nebula("/texture/smoke.png");
-    // this.gui = new GUIControls();
+    this.controls = new Controls(this.camera, canvas);
+    this.nebula = new Nebula("/texture/smoke.png", this.controls);
+
     this.initGalaxy();
     this.initNebula();
-    // this.scene.add(new THREE.AxesHelper(5));
-    this.controls = new Controls(this.camera, canvas);
-    console.log(this.controls.currentPosition);
 
     window.addEventListener("resize", () => {
       this.camera.resize();
@@ -55,6 +52,7 @@ export class Experience {
     });
 
     this.controls.setIntersectionObserver();
+    this.controls.onPositionChange(() => this.nebula.nebulaOpacity());
 
     this.renderer.startAnimation(() => {
       this.galaxy.galaxyRotation();

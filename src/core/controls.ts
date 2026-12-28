@@ -4,6 +4,7 @@ import { gsap } from "gsap/gsap-core";
 import type { Camera } from "./camera";
 import { manageSectorEffect } from "../utils/sector-effect";
 import { manageCoordinates } from "../utils/coordinates";
+import { call } from "three/tsl";
 
 export class Controls {
   cameraPositions = {
@@ -24,7 +25,9 @@ export class Controls {
   camera: Camera;
   isAnimating = false;
   currentPosition = "landingPage";
+  newPosition: string = "";
   isIntroActive = true;
+  listeners = new Set<() => void>();
 
   constructor(camera: Camera, rendererDomElement: HTMLCanvasElement) {
     this.camera = camera;
@@ -90,6 +93,8 @@ export class Controls {
             });
             manageSectorEffect(entry.target.id);
             manageCoordinates(entry.target.id);
+            this.currentPosition = entry.target.id;
+            this.runListener();
           }
         });
       },
@@ -102,6 +107,16 @@ export class Controls {
 
     sections.forEach((section) => {
       observer.observe(section);
+    });
+  }
+
+  onPositionChange(callback: any) {
+    this.listeners.add(callback);
+  }
+
+  runListener() {
+    this.listeners.forEach((fn) => {
+      fn();
     });
   }
 }

@@ -9,8 +9,6 @@ const dotOne = document.getElementById("dotOne");
 const dotTwo = document.getElementById("dotTwo");
 
 export function manageSectorEffect(currentPosition: string) {
-  console.log(currentPosition);
-
   switch (currentPosition) {
     case "landingPage":
       removeDotAnimation(dotOne, "dot-down");
