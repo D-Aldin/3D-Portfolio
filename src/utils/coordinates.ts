@@ -19,8 +19,8 @@ const COORDINATES = {
   },
 
   skills: {
-    n: 39.1419,
-    e: 49.1238,
+    n: 38.9121,
+    e: 45.7978,
   },
 };
 
@@ -28,12 +28,13 @@ export function manageCoordinates(currentPosition: string) {
   if (coordinateN && coordinateE)
     switch (currentPosition) {
       case "landingPage":
-        console.log(coordinateN);
         counter(COORDINATES.landingPage);
         break;
       case "aboutMe":
-        console.log(coordinateN);
         counter(COORDINATES.aboutMe);
+        break;
+      case "skills":
+        counter(COORDINATES.skills);
         break;
 
       default:
@@ -45,6 +46,9 @@ function counter(finalCoordinates: NewCoordinates) {
   if (coordinateN && coordinateE) {
     let currentN = Number(coordinateN.textContent);
     let currentE = Number(coordinateE.textContent);
+
+    console.log(coordinateN);
+    console.log(coordinateE);
 
     if (finalCoordinates.n > currentN && finalCoordinates.e > currentE) {
       let incInterval = setInterval(() => {
@@ -63,7 +67,7 @@ function counter(finalCoordinates: NewCoordinates) {
     if (finalCoordinates.n < currentN && finalCoordinates.e < currentE) {
       let decInterval = setInterval(() => {
         const n = Math.max((currentN -= STEPS), finalCoordinates.n);
-        const e = Math.max((currentN -= STEPS), finalCoordinates.e);
+        const e = Math.max((currentE -= STEPS), finalCoordinates.e);
         coordinateN.textContent = String(n.toFixed(4));
         coordinateE.textContent = String(e.toFixed(4));
 
