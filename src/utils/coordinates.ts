@@ -47,9 +47,6 @@ function counter(finalCoordinates: NewCoordinates) {
     let currentN = Number(coordinateN.textContent);
     let currentE = Number(coordinateE.textContent);
 
-    console.log(coordinateN);
-    console.log(coordinateE);
-
     if (finalCoordinates.n > currentN && finalCoordinates.e > currentE) {
       let incInterval = setInterval(() => {
         const n = Math.min((currentN += STEPS), finalCoordinates.n);
@@ -59,7 +56,6 @@ function counter(finalCoordinates: NewCoordinates) {
 
         if (currentN >= finalCoordinates.n && currentE >= finalCoordinates.e) {
           clearInterval(incInterval);
-          console.log("incInterval cleared");
         }
       }, 32);
     }
@@ -73,7 +69,6 @@ function counter(finalCoordinates: NewCoordinates) {
 
         if (currentN <= finalCoordinates.n && currentE <= finalCoordinates.e) {
           clearInterval(decInterval);
-          console.log("decInterval cleared");
         }
       }, 32);
     }
