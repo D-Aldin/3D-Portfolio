@@ -5,7 +5,7 @@ import { Galaxy } from "../world/galaxy";
 import { Controls } from "./controls";
 import { Nebula } from "../world/nebula";
 import { loadingFinished } from "../loaders/loading-manager";
-// import { GUIControls } from "../gui/gui-controls";
+import { GUIControls } from "../gui/gui-controls";
 
 export class Experience {
   scene: THREE.Scene;
@@ -14,6 +14,7 @@ export class Experience {
   controls: Controls;
   galaxy: Galaxy;
   nebula: Nebula;
+  guiControls: GUIControls;
 
   constructor(canvas: HTMLCanvasElement) {
     const introWrapperElement = document.querySelector<HTMLDivElement>(".intro-wrapper");
@@ -23,6 +24,7 @@ export class Experience {
     this.galaxy = new Galaxy("/models/milky.glb");
     this.controls = new Controls(this.camera, canvas);
     this.nebula = new Nebula("/texture/smoke.png", this.controls);
+    this.guiControls = new GUIControls(this.camera, this.galaxy);
 
     this.initGalaxy();
     this.initNebula();

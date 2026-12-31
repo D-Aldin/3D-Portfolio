@@ -4,7 +4,6 @@ import { gsap } from "gsap/gsap-core";
 import type { Camera } from "./camera";
 import { manageSectorEffect } from "../utils/sector-effect";
 import { manageCoordinates } from "../utils/coordinates";
-import { call } from "three/tsl";
 
 export class Controls {
   cameraPositions = {
@@ -17,8 +16,8 @@ export class Controls {
       target: { x: 0, y: 0, z: 0 },
     },
     skills: {
-      camera: { x: 2, y: -0.9, z: 3 },
-      target: { x: 2, y: 0.2, z: 1 },
+      camera: { x: -8, y: -5.76, z: 12 },
+      target: { x: -9.46, y: 5.76, z: 11 },
     },
   };
   orbitControl: OrbitControls;
@@ -63,6 +62,11 @@ export class Controls {
                 newCameraPos = this.cameraPositions.aboutMe.camera;
                 newTargetPos = this.cameraPositions.aboutMe.target;
                 break;
+              case "skills": {
+                newCameraPos = this.cameraPositions.skills.camera;
+                newTargetPos = this.cameraPositions.skills.target;
+                break;
+              }
               default:
                 break;
             }
