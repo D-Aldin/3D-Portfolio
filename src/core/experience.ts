@@ -24,7 +24,7 @@ export class Experience {
     this.galaxy = new Galaxy("/models/milky.glb");
     this.controls = new Controls(this.camera, canvas);
     this.nebula = new Nebula("/texture/smoke.png", this.controls);
-    this.guiControls = new GUIControls(this.camera, this.galaxy);
+    this.guiControls = new GUIControls(this.camera, this.galaxy, this.controls);
 
     this.initGalaxy();
     this.initNebula();

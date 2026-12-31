@@ -16,8 +16,8 @@ export class Controls {
       target: { x: 0, y: 0, z: 0 },
     },
     skills: {
-      camera: { x: -8, y: -5.76, z: 12 },
-      target: { x: -9.46, y: 5.76, z: 11 },
+      camera: { x: 1, y: 0.9, z: 1 },
+      target: { x: -5, y: -3, z: 0.3 },
     },
   };
   orbitControl: OrbitControls;
@@ -95,6 +95,8 @@ export class Controls {
                 this.isAnimating = false;
               },
             });
+            console.log(gsap.timeline());
+
             manageSectorEffect(entry.target.id);
             manageCoordinates(entry.target.id);
             this.currentPosition = entry.target.id;
