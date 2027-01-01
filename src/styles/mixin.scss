@@ -6,10 +6,10 @@
   border: 1px solid rgba(255, 255, 255, 0.43);
 }
 
-@mixin btn() {
+@mixin btn($w: 125px) {
   font-family: "zalando", sans-serif;
   position: relative;
-  width: 125px;
+  width: $w;
   height: 50px;
   border: none;
   background: transparent;

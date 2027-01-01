@@ -226,16 +226,33 @@
 
   button {
     border: none;
-    border-bottom: 1px solid red;
+    border-bottom: 1px solid rgb(168, 158, 158);
     background-color: transparent;
     width: 100px;
     color: var(--text-color);
     cursor: pointer;
     font-size: 1rem;
     font-family: "zalando";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 45px;
   }
+}
+
+.menu-container button:first-child {
+  width: 130px;
+}
+
+.menu-container button:last-child {
+  width: 130px;
 }
 
 .explore-my-work-btn {
   margin-top: 40px;
+
+  button {
+    @include btn(165px);
+  }
 }
