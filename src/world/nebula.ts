@@ -51,6 +51,9 @@ export class Nebula {
         case "aboutMe":
           this.animateOpacity(0.04);
           break;
+        case "skills":
+          this.animateOpacity(0.006);
+          break;
 
         default:
           break;
