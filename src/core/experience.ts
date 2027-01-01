@@ -6,6 +6,7 @@ import { Controls } from "./controls";
 import { Nebula } from "../world/nebula";
 import { loadingFinished } from "../loaders/loading-manager";
 import { GUIControls } from "../gui/gui-controls";
+import { Sphere } from "../world/sphere";
 
 export class Experience {
   scene: THREE.Scene;
@@ -15,6 +16,7 @@ export class Experience {
   galaxy: Galaxy;
   nebula: Nebula;
   guiControls: GUIControls;
+  sphere: Sphere;
 
   constructor(canvas: HTMLCanvasElement) {
     const introWrapperElement = document.querySelector<HTMLDivElement>(".intro-wrapper");
@@ -24,10 +26,12 @@ export class Experience {
     this.galaxy = new Galaxy("/models/milky.glb");
     this.controls = new Controls(this.camera, canvas);
     this.nebula = new Nebula("/texture/smoke.png", this.controls);
-    this.guiControls = new GUIControls(this.camera, this.galaxy, this.controls);
+    this.sphere = new Sphere();
+    this.guiControls = new GUIControls(this.camera, this.galaxy, this.controls, this.sphere);
 
     this.initGalaxy();
     this.initNebula();
+    this.initSphere();
 
     window.addEventListener("resize", () => {
       this.camera.resize();
@@ -70,6 +74,11 @@ export class Experience {
   async initNebula() {
     const nebulaModel = await this.nebula.createNebula();
     this.scene.add(nebulaModel);
+  }
+
+  async initSphere() {
+    const sphereModel = await this.sphere.createSphere(0.2, 32, 32);
+    this.scene.add(sphereModel);
   }
 
   update() {
